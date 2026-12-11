@@ -3,15 +3,11 @@ local sb_achievements = require("sb_achievements.interop")
 local function init()
     local iconPath = "Icons\\md24\\q\\"
 
-    local cats = {
-        main = sb_achievements.registerCategory("Main Quest"),
-        side = sb_achievements.registerCategory("Side"),
-        misc = sb_achievements.registerCategory("Miscellaneous")
-    }
+    local sideCategory = sb_achievements.registerCategory("Side")
 
     sb_achievements.registerAchievement {
         id = "md24_elements",
-        category = cats.side,
+        category = sideCategory,
         condition = function()
             return (tes3.getItemCount({ reference = "player", item = "md24_c_AshbaneGirdle" }) +
             tes3.getItemCount({ reference = "player", item = "md24_c_StoneOfGrounding" }) +
